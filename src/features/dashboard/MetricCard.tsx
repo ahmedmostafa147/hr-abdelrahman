@@ -25,18 +25,18 @@ export default function MetricCard({
   subtitle,
 }: MetricCardProps) {
   return (
-    <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500">{title}</span>
-        <div className={`p-2.5 rounded-lg border ${variantStyles[variant]}`}>
-          <Icon className="w-5 h-5" />
+        <span className="text-[11px] sm:text-xs font-semibold text-slate-500">{title}</span>
+        <div className={`p-2 sm:p-2.5 rounded-lg border ${variantStyles[variant]}`}>
+          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </div>
-      <div className="mt-4">
-        <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+      <div className="mt-3 sm:mt-4">
+        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight dir-ltr text-right">
           {formatCurrency(amountCents)}
         </h3>
-        {subtitle && <p className="text-xs text-slate-500 mt-1">{subtitle}</p>}
+        {subtitle && <p className="text-[10px] sm:text-xs text-slate-500 mt-1">{subtitle}</p>}
       </div>
     </div>
   );
