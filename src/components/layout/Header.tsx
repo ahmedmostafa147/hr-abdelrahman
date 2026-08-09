@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Wallet, Plus, Search, Shield, User } from 'lucide-react';
+import { Wallet, Plus, Search, Shield, User, LogOut } from 'lucide-react';
 import { ERPStore } from '@/core/database/mockStore';
 import { calculateDashboardMetrics } from '@/core/database/ledgerEngine';
 import { formatCurrency } from '@/core/utils/currency';
+import { useAuth } from '@/core/auth/AuthContext';
 
 export default function Header() {
   const [cashBalance, setCashBalance] = useState(0);
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const entries = ERPStore.getJournalEntries();
@@ -51,11 +53,19 @@ export default function Header() {
             <User className="w-4 h-4" />
           </div>
           <div className="text-right hidden md:block">
-            <p className="text-xs font-bold leading-tight">عبدالرحمن الزعيم</p>
+            <p className="text-xs font-bold leading-tight">{user?.name || 'عبدالرحمن الزعيم'}</p>
             <p className="text-[10px] text-slate-500 flex items-center gap-1">
-              <Shield className="w-3 h-3 text-emerald-500 inline" /> مدير النظام
+              <Shield className="w-3 h-3 text-emerald-500 inline" /> {user?.role || 'مدير النظام'}
             </p>
           </div>
+
+          <button
+            onClick={logout}
+            title="تسجيل الخروج"
+            className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all mr-1"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </header>

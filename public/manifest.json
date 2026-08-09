@@ -1,21 +1,40 @@
 {
-  "name": "نظام الزعيم ERP",
+  "id": "/",
+  "name": "نظام الزعيم ERP لإدارة الأعمال",
   "short_name": "الزعيم ERP",
   "description": "نظام إدارة الأعمال المتكامل لحسابات عبدالرحمن الزعيم",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#2563eb",
+  "categories": ["business", "finance", "productivity"],
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/splash-screen.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "شاشة ترحيب نظام الزعيم"
     }
   ]
 }
