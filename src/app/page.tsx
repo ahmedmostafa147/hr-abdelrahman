@@ -11,7 +11,7 @@ import PageGuide from '@/components/ui/PageGuide';
 import { ERPStore } from '@/core/database/mockStore';
 import { calculateDashboardMetrics } from '@/core/database/ledgerEngine';
 import { Party, Product, Invoice, JournalEntry } from '@/core/types/database.types';
-import { Wallet, Landmark, UserCheck, Truck, ShoppingCart, ShoppingBag, Receipt, DollarSign, AlertTriangle, ArrowRight } from 'lucide-react';
+import { Wallet, Landmark, UserCheck, Truck, ShoppingCart, ShoppingBag, Receipt, DollarSign, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState({
@@ -36,31 +36,29 @@ export default function DashboardPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="space-y-6 font-sans">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">مرحباً بك، عبدالرحمن الزعيم</h1>
-          <p className="text-xs text-slate-500 mt-1">نظرة عامة على نشاط الأكياس والشنط البلاستيك والموقف المالي اللحظي</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">مرحباً بك، عبدالرحمن الزعيم</h1>
+          <p className="text-xs text-slate-500 mt-1 font-medium">نظرة عامة على نشاط الأكياس والشنط البلاستيك والموقف المالي اللحظي</p>
         </div>
 
-        {/* CLEAN WHITE / SLATE OPENING BALANCES WARNING BANNER */}
+        {/* RED ALERT CARD MATCHING REFERENCE SCREENSHOT #2 */}
         {!hasOpeningEntry && (
-          <div className="bg-white text-slate-900 rounded-xl p-5 shadow-xs border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 shrink-0">
-                <AlertTriangle className="w-6 h-6 text-amber-600" />
-              </div>
-              <div>
-                <h2 className="font-bold text-sm text-slate-900">تنبيه هام: يرجى إدخال الأرصدة الافتتاحية أولاً</h2>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  لأنك تبدأ بالنظام لنشاطك التجاري القائم، ينبغي إدخال <strong>الأرصدة الافتتاحية</strong> (الخزينة، البنك، ديون العملاء والموردين) لتأسيس الدفتر العام.
-                </p>
-              </div>
+          <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-xs border border-rose-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="font-extrabold text-base text-rose-700 flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                <span>أرصدة العملاء والموردين الافتتاحية لسه ما اتدخلتش</span>
+              </h2>
+              <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                اللي كان عليهم أو علينا قبل النظام مش متسجل، والأرصدة اللي بتشوفها بتتحسب من الفواتير اللي اتكتبت هنا وبس.
+              </p>
             </div>
             <Link
               href="/opening-balances"
-              className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-xs flex items-center gap-2 shrink-0 shadow-xs transition-all"
+              className="bg-[#0b1e3d] hover:bg-[#0f2851] text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shrink-0 shadow-md transition-all"
             >
-              <span>إدخال الأرصدة الافتتاحية الآن</span>
+              <span>إدخال الأرصدة الافتتاحية</span>
               <ArrowRight className="w-4 h-4 rotate-180" />
             </Link>
           </div>

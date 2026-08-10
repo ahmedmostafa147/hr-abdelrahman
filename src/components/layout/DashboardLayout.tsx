@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import BottomNav from './BottomNav';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans overflow-x-hidden">
+    <div className="flex min-h-screen bg-slate-50 font-sans overflow-x-hidden pb-16 lg:pb-0">
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0 w-full">
         <Header onToggleMenu={() => setIsSidebarOpen(!isSidebarOpen)} />
@@ -16,6 +17,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {children}
         </main>
       </div>
+      <BottomNav />
     </div>
   );
 }
