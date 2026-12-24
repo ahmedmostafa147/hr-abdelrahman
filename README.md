@@ -1,23 +1,24 @@
-# 📊 Trading ERP — Sales, Inventory & Accounting
+# 📊 Trading ERP (prototype)
 
-> A web system for a trading business: sales, purchases, stock, cash box, customer & supplier ledgers and reports.
+> A web prototype for a trading business: sales, purchases, stock, cash box and a double-entry ledger.
 
-## Features
-- Sales and purchase invoices
-- Products and inventory
-- Customers, suppliers and their ledgers, opening balances
-- Cash box and expenses
-- Reports with charts
-- Audit log and settings
+## What it does
+- Invoice wizard with print view
+- Products and stock
+- Customers, suppliers, payments and opening balances
+- Cash boxes, transfers and expenses
+- Ledger with manual entries, reports and an audit log
 
-## Tech
-Next.js · TypeScript · Supabase · TanStack Query · react-hook-form + zod · Recharts
+## Built with
+Next.js · TypeScript · Tailwind CSS · Supabase schema
 
 ## Run it
 ```bash
 npm install
 npm run dev
 ```
+
+**Status:** prototype. It runs on sample data kept in the browser's `localStorage`. The database schema for Supabase is in `supabase/schema.sql` and is not connected yet.
 
 ---
 Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
